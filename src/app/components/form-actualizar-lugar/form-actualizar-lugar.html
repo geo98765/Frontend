@@ -1,0 +1,64 @@
+<form [formGroup]="form" (submit)="onSubmit()" class="form-container">
+  <mat-card>
+    <mat-card-title class="mat-card-title">Actualizar Lugar Turístico</mat-card-title>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre</mat-label>
+        <input matInput type="text" [formControl]="form.controls.nombre" maxlength="200" placeholder="Nombre del lugar">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput [formControl]="form.controls.descripcion" maxlength="300" placeholder="Descripción" rows="3"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Precio de Entrada</mat-label>
+        <input matInput type="number" [formControl]="form.controls.precioentrada" placeholder="0.00">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Dirección</mat-label>
+        <input matInput type="text" [formControl]="form.controls.direccion" maxlength="200" placeholder="Dirección">
+      </mat-form-field>
+
+      <div class="coordenadas-container">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Latitud</mat-label>
+          <input matInput type="number" step="0.000001" [formControl]="form.controls.latitud" placeholder="19.5436">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Longitud</mat-label>
+          <input matInput type="number" step="0.000001" [formControl]="form.controls.longitud" placeholder="-96.9108">
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Categoría</mat-label>
+        <mat-select formControlName="idcategoria">
+          @for (item of categoriasDataSource; track item.idcategoria){
+            <mat-option [value]="item.idcategoria">{{item.nombre}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if(lugar?.imagen) {
+        <div class="imagen-actual">
+          <p>Imagen actual:</p>
+          <img src="{{ lugar.imagen }}" alt="{{ lugar.nombre }}" class="preview-image">
+        </div>
+      }
+
+      <div class="file-input">
+        <label for="archivo">Seleccionar nueva imagen (opcional):</label>
+        <input id="archivo" type="file" accept="image/*" (change)="seleccionarArchivo($event)">
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-flat-button type="submit" color="primary">Actualizar</button>
+      <a mat-stroked-button routerLink="/lugares">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</form>

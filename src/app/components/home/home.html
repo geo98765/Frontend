@@ -1,0 +1,87 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1>Sistema de Gestión Turística</h1>
+    <p>Administra lugares turísticos, categorías, usuarios, opiniones y visitas de forma sencilla</p>
+  </div>
+
+  <div class="cards-container">
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">place</mat-icon>
+        <mat-card-title>Lugares Turísticos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Administra todos los lugares turísticos con imágenes, ubicaciones GPS y descripciones detalladas.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="primary" routerLink="/lugares">Ver Lugares</a>
+        <a mat-stroked-button routerLink="/mapa">Ver Mapa</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">category</mat-icon>
+        <mat-card-title>Categorías</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Organiza los lugares turísticos por categorías para una mejor clasificación.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="primary" routerLink="/categorias">Ver Categorías</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">people</mat-icon>
+        <mat-card-title>Usuarios</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Gestiona los usuarios del sistema que pueden opinar sobre los lugares turísticos.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="primary" routerLink="/usuarios">Ver Usuarios</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">rate_review</mat-icon>
+        <mat-card-title>Opiniones</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Administra las valoraciones y comentarios de los usuarios sobre los lugares.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="primary" routerLink="/opiniones">Ver Opiniones</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">analytics</mat-icon>
+        <mat-card-title>Visitas</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Registra y consulta las estadísticas de visitantes por fecha y lugar.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="primary" routerLink="/visitas">Ver Visitas</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">map</mat-icon>
+        <mat-card-title>Mapa Interactivo</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Visualiza todos los lugares turísticos en un mapa interactivo con Leaflet.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="accent" routerLink="/mapa">Abrir Mapa</a>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

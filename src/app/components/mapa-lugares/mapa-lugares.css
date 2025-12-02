@@ -1,0 +1,24 @@
+.mapa-container {
+  padding: 20px;
+}
+
+#map {
+  height: 600px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+mat-card {
+  margin: 20px auto;
+  max-width: 1200px;
+}
+
+:host ::ng-deep .popup-content h3 {
+  margin: 0 0 10px 0;
+  color: #3f51b5;
+}
+
+:host ::ng-deep .popup-content p {
+  margin: 5px 0;
+  font-size: 14px;
+}

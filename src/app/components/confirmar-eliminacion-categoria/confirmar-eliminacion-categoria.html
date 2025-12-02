@@ -1,0 +1,13 @@
+<div class="confirmation-container">
+  <mat-card>
+    <mat-card-title>Confirmar Eliminación</mat-card-title>
+    <mat-card-content>
+      <p>¿Está seguro que desea eliminar la categoría <strong>{{ categoria?.nombre }}</strong>?</p>
+      <p class="warning">Esta acción no se puede deshacer.</p>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="warn" (click)="eliminar()">Eliminar</button>
+      <a mat-stroked-button routerLink="/categorias">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

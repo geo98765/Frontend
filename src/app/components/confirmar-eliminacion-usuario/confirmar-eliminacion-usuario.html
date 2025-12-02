@@ -1,0 +1,14 @@
+<div class="confirmation-container">
+  <mat-card>
+    <mat-card-title>Confirmar Eliminación</mat-card-title>
+    <mat-card-content>
+      <p>¿Está seguro que desea eliminar al usuario <strong>{{ usuario?.nombre }}</strong>?</p>
+      <p><strong>Email:</strong> {{ usuario?.email }}</p>
+      <p class="warning">Esta acción no se puede deshacer.</p>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="warn" (click)="eliminar()">Eliminar</button>
+      <a mat-stroked-button routerLink="/usuarios">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,45 @@
+<div class="container">
+  <h2>Opiniones</h2>
+  <a routerLink="/opiniones/crear" mat-flat-button color="primary">Agregar Opinión</a>
+
+  <table mat-table [dataSource]="opinionesDataSource" class="mat-elevation-z8">
+    
+    <ng-container matColumnDef="lugar">
+      <th mat-header-cell *matHeaderCellDef> Lugar </th>
+      <td mat-cell *matCellDef="let element"> {{element.idlugar}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="usuario">
+      <th mat-header-cell *matHeaderCellDef> Usuario </th>
+      <td mat-cell *matCellDef="let element"> {{element.idusuario}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="comentario">
+      <th mat-header-cell *matHeaderCellDef> Comentario </th>
+      <td mat-cell *matCellDef="let element"> {{element.comentario}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="valoracion">
+      <th mat-header-cell *matHeaderCellDef> Valoración </th>
+      <td mat-cell *matCellDef="let element"> 
+        <span class="valoracion">{{element.valoracion}} ⭐</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaOpinion">
+      <th mat-header-cell *matHeaderCellDef> Fecha </th>
+      <td mat-cell *matCellDef="let element"> {{element.fechaopinion | date:'dd/MM/yyyy HH:mm'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element">
+        <a routerLink="/opiniones/actualizar/{{element.idopinion}}" mat-button color="accent">Editar</a>
+        <a routerLink="/opiniones/eliminar/{{element.idopinion}}" mat-button color="warn">Eliminar</a>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

@@ -1,0 +1,19 @@
+<div class="confirmation-container">
+  <mat-card>
+    <mat-card-title>Confirmar Eliminación</mat-card-title>
+    <mat-card-content>
+      <p>¿Está seguro que desea eliminar esta opinión?</p>
+      @if(opinion) {
+        <div class="opinion-details">
+          <p><strong>Comentario:</strong> {{opinion.comentario}}</p>
+          <p><strong>Valoración:</strong> {{opinion.valoracion}} ⭐</p>
+        </div>
+      }
+      <p class="warning">Esta acción no se puede deshacer.</p>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="warn" (click)="eliminar()">Eliminar</button>
+      <a mat-stroked-button routerLink="/opiniones">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

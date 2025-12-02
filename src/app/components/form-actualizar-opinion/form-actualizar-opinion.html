@@ -1,0 +1,45 @@
+<form [formGroup]="form" (submit)="onSubmit()" class="form-container">
+  <mat-card>
+    <mat-card-title class="mat-card-title">Actualizar Opinión</mat-card-title>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Lugar Turístico</mat-label>
+        <mat-select formControlName="idlugar">
+          @for (lugar of lugaresDataSource; track lugar.idlugar){
+            <mat-option [value]="lugar.idlugar">{{lugar.nombre}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Usuario</mat-label>
+        <mat-select formControlName="idusuario">
+          @for (usuario of usuariosDataSource; track usuario.idusuario){
+            <mat-option [value]="usuario.idusuario">{{usuario.nombre}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Comentario</mat-label>
+        <textarea matInput [formControl]="form.controls.comentario" maxlength="500" placeholder="Escribe tu opinión..." rows="4"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Valoración (1-5)</mat-label>
+        <mat-select formControlName="valoracion">
+          <mat-option [value]="1">1 ⭐</mat-option>
+          <mat-option [value]="2">2 ⭐⭐</mat-option>
+          <mat-option [value]="3">3 ⭐⭐⭐</mat-option>
+          <mat-option [value]="4">4 ⭐⭐⭐⭐</mat-option>
+          <mat-option [value]="5">5 ⭐⭐⭐⭐⭐</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-flat-button type="submit" color="primary">Actualizar</button>
+      <a mat-stroked-button routerLink="/opiniones">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</form>

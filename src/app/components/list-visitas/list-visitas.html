@@ -1,0 +1,40 @@
+<div class="container">
+  <h2>Visitas</h2>
+  <a routerLink="/visitas/crear" mat-flat-button color="primary">Agregar Visita</a>
+
+  <table mat-table [dataSource]="visitasDataSource" class="mat-elevation-z8">
+    
+    <ng-container matColumnDef="idvisita">
+      <th mat-header-cell *matHeaderCellDef> ID </th>
+      <td mat-cell *matCellDef="let element"> {{element.idvisita}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="idlugar">
+      <th mat-header-cell *matHeaderCellDef> ID Lugar </th>
+      <td mat-cell *matCellDef="let element"> {{element.idlugar}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechavisita">
+      <th mat-header-cell *matHeaderCellDef> Fecha </th>
+      <td mat-cell *matCellDef="let element"> {{element.fechavisita}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="cantidadvisitantes">
+      <th mat-header-cell *matHeaderCellDef> Visitantes </th>
+      <td mat-cell *matCellDef="let element"> 
+        <span class="badge">{{element.cantidadvisitantes}}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element">
+        <a routerLink="/visitas/actualizar/{{element.idvisita}}" mat-button color="accent">Editar</a>
+        <a routerLink="/visitas/eliminar/{{element.idvisita}}" mat-button color="warn">Eliminar</a>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

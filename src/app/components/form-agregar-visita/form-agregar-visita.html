@@ -1,0 +1,32 @@
+<form [formGroup]="form" (submit)="onSubmit()" class="form-container">
+  <mat-card>
+    <mat-card-title class="mat-card-title">Registrar Visita</mat-card-title>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Lugar Turístico</mat-label>
+        <mat-select formControlName="idlugar">
+          @for (lugar of lugaresDataSource; track lugar.idlugar){
+            <mat-option [value]="lugar.idlugar">{{lugar.nombre}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Fecha de Visita</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="fechavisita">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Cantidad de Visitantes</mat-label>
+        <input matInput type="number" [formControl]="form.controls.cantidadvisitantes" min="1" placeholder="1">
+      </mat-form-field>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-flat-button type="submit" color="primary">Guardar</button>
+      <a mat-stroked-button routerLink="/visitas">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</form>

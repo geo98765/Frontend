@@ -1,0 +1,21 @@
+<form [formGroup]="form" (submit)="onSubmit()" class="form-container">
+  <mat-card>
+    <mat-card-title class="mat-card-title">Actualizar Categoría</mat-card-title>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre</mat-label>
+        <input matInput type="text" [formControl]="form.controls.nombre" maxlength="100" placeholder="Nombre">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput [formControl]="form.controls.descripcion" maxlength="300" placeholder="Descripción" rows="3"></textarea>
+      </mat-form-field>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-flat-button type="submit" color="primary">Actualizar</button>
+      <a mat-stroked-button routerLink="/categorias">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</form>
